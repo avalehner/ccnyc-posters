@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Particle Sphere</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.11/p5.min.js"></script>
+    <style>
+      body {
+        margin: 0;
+        background: #141414;
+      }
+      canvas {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <script>
+      function setup() {
+        createCanvas(windowWidth, windowHeight);
+      }
+
+      function draw() {
+        background(20);
+        translate(width / 2, height / 2);
+
+        const time = frameCount * 0.025;
+
+        const minRadius = 40;
+        const maxRadius = 200;
+
+        stroke(255);
+        strokeWeight(2);
+
+        for (const particle of particles) {
+          // Create a smooth wave around the circle,
+          // with a small individual timing variation
+          const phaseOffset =
+            0.2 * sin(particle.angle * 5) + particle.phaseOffset;
+
+          // Apply the offset to each particle's animation
+          const phase = time + phaseOffset;
+
+          // Oscillate smoothly between 0 and 1
+          const expansion = (sin(phase) + 1) / 2;
+
+          // Interpolate between compact and expanded circle
+          const radius =
+            lerp(minRadius, maxRadius, expansion) + particle.radialOffset;
+
+          // Convert polar coordinates into Cartesian coordinates
+          const x = radius * cos(particle.angle);
+          const y = radius * sin(particle.angle);
+
+          // Draw the particle
+          point(x, y);
+        }
+      }
+
+      function windowResized() {
+        resizeCanvas(windowWidth, windowHeight);
+      }
+    </script>
+  </body>
+</html>
